@@ -1,13 +1,12 @@
 # sfe
 
-A narrated command line and MCP server for engineers and their coding agents. It reads a team's
-systems freely and changes one only when a person says yes, and it teaches the real tools while it
-investigates.
+sfe is a command line and MCP server for engineers and their coding agents. It reads your systems
+(Salesforce, Jira, AWS, GitHub, ServiceNow, a database, Microsoft 365 and others), says what it
+finds and how it found it, and changes a system only when you allow that change.
 
-This repository holds the **released binary** of sfe, for people who want to run it without its
-source. The code lives elsewhere; here you get one self-contained program.
+This repository holds the released binary. The source is not here.
 
-## Install
+## 1. Install
 
 On a Mac, run:
 
@@ -15,30 +14,53 @@ On a Mac, run:
 curl -fsSL https://raw.githubusercontent.com/itsajanpoudel/sfe-bundle/main/install.sh | sh
 ```
 
-That downloads the binary for your processor from the latest release, installs `sfe` and the
-links `sfe-apply`, `sfe-guard` and `sfe-mcp` into `~/.local/bin`, and tells you how to put that
-folder on your PATH. Then:
+This downloads the binary for your processor from the latest release and installs `sfe` in
+`~/.local/bin`, with three more names for the same program: `sfe-apply`, `sfe-guard` and `sfe-mcp`.
+If that folder is not on your PATH, the installer prints the line to add.
+
+## 2. Make your own setup
+
+sfe has no company, team or systems built in, and there is no pack to download. You make your own
+setup on your Mac:
 
 ```sh
 sfe start
 ```
 
-`sfe start` sets up your own configuration on this machine: it looks at the tools and sign-ins you
-already have and writes a pack for your team. Nothing about a team is baked into the binary.
+`sfe start` looks at the command line tools you already use and are signed in to, such as `sf` for
+Salesforce, `gh` for GitHub and `aws` for AWS. It shows what it found and asks a few questions: a
+short name for your setup, such as `acme`, and which environments are production. It saves your
+answers as your pack in `~/.sfe/packs/<name>`, asks you to turn the pack on, connects your coding
+agents and gives a short tour.
+
+Everything sfe knows about your systems comes from that pack. Two people who run `sfe start` on
+their own Macs get two different setups, each from their own tools and sign-ins.
+
+## 3. Use it
+
+```sh
+sfe status                 # what is connected, and where each system points
+sfe investigate "<issue>"  # a plan for an issue, step by step
+sfe search "<words>"       # look in every system at once
+sfe doctor                 # what is set up and what is missing
+```
+
+Every command takes `--json`, and `sfe help <command>` explains it. In a coding agent the same
+commands are tools.
 
 ## What you are running
 
-- **One binary.** `sfe`, `sfe-apply`, `sfe-guard` and `sfe-mcp` are the same program; the link
-  name picks which. It needs neither Node nor anything else installed.
-- **macOS.** sfe keeps sign-ins in the macOS Keychain and asks for each change on screen through
-  the macOS dialog, so it runs on a Mac.
-- **Read-first.** sfe reads your systems to investigate, and makes a change only after you open
-  write access and allow that change in a prompt. It never writes to a remote system on its own.
-- **The binary carries its code, compiled.** Its source is not shipped here.
+- One binary. `sfe`, `sfe-apply`, `sfe-guard` and `sfe-mcp` are the same program, and the name
+  you start it by picks which part runs. It needs no Node and nothing else installed.
+- macOS only. sfe keeps sign-ins in the macOS Keychain and asks about each change in a macOS
+  dialog.
+- Read first. sfe reads freely. A change runs only after you open write access for that system and
+  click Allow on the prompt. sfe never writes to a system on its own.
+- The binary holds sfe's code, compiled. The source is not shipped here.
 
 ## Updating
 
-Run the install command again; it fetches the latest release.
+Run the install line again. It fetches the latest release.
 
 ## Uninstall
 
@@ -46,4 +68,4 @@ Run the install command again; it fetches the latest release.
 rm ~/.local/bin/sfe ~/.local/bin/sfe-apply ~/.local/bin/sfe-guard ~/.local/bin/sfe-mcp
 ```
 
-Your configuration lives in `~/.sfe`; remove that too if you want nothing left.
+Your pack and settings are in `~/.sfe`. Remove that folder too if you want nothing left.
