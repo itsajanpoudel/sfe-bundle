@@ -6,6 +6,9 @@ finds and how it found it, and changes a system only when you allow that change.
 
 This repository holds the released binary. The source is not here.
 
+**Guide:** the [sfe wiki](https://main.d3fe7xz2kadhpz.amplifyapp.com) walks through install, setup and
+everyday use one step at a time, with screenshots and a short narrated video on each page.
+
 ## 1. Install
 
 On a Mac, run:
